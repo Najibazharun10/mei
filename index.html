@@ -683,8 +683,8 @@
               </div>
             </div>
             <p class="note">
-              Ini perkiraan saja. Jika ada dua diskon, yang dipakai yang
-              terbesar. Harga akhir dikonfirmasi lewat WhatsApp.
+              Ini perkiraan saja. Diskon tidak digabung (maksimal 10%). Harga
+              akhir dikonfirmasi lewat WhatsApp.
             </p>
             <a
               class="btn fill"
@@ -944,7 +944,7 @@ Can't wait to glam you up, kak! 💄✨`)"
             "Biaya home service tergantung jarak.",
             "Gratis transport maksimal 8 km.",
             "Booking H-7 wajib DP 50%.",
-            "Diskon 20% jika makeup di lokasi MUA.",
+            "Diskon 10% jika makeup di lokasi MUA.",
           ];
           const brands = [
             {
@@ -1060,14 +1060,14 @@ Can't wait to glam you up, kak! 💄✨`)"
           );
           const makeup = computed(() => service.value.price * state.orang);
           const pct = computed(() =>
-            Math.max(state.orang > 1 ? 10 : 0, state.studio ? 20 : 0),
+            state.orang > 1 || state.studio ? 10 : 0,
           );
           const discount = computed(() =>
             Math.round((makeup.value * pct.value) / 100),
           );
           const discountLabel = computed(() =>
-            pct.value === 20
-              ? "Diskon 20% (makeup di lokasi MUA)"
+            state.studio
+              ? "Diskon 10% (makeup di lokasi MUA)"
               : "Diskon 10% (lebih dari 1 orang)",
           );
           const addons = computed(
